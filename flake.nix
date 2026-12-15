@@ -31,6 +31,7 @@
             pkgs.cacert
             pkgs.coreutils
             pkgs.bash
+            pkgs.iana-etc
             pkgs.openssl
             pkgs.technitium-dns-server
             entrypoint
@@ -50,6 +51,7 @@
               "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
               "SSL_CERT_DIR=${pkgs.cacert}/etc/ssl/certs"
               "OPENSSL_CONF=${pkgs.openssl.out}/etc/ssl/openssl.cnf"
+              "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1"
               "DNS_CONFIG_DIR=/config"
             ];
             WorkingDir = "/config";
@@ -71,6 +73,7 @@
             mkdir -p config tmp etc/ssl/certs
             chmod 1777 tmp
             ln -s ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt etc/ssl/certs/ca-certificates.crt
+            echo "hosts: files dns" > etc/nsswitch.conf
           '';
         };
       in
