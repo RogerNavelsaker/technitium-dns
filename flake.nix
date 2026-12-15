@@ -65,8 +65,9 @@
           };
 
           extraCommands = ''
-            mkdir -p config tmp
+            mkdir -p config tmp etc/ssl/certs
             chmod 1777 tmp
+            ln -s ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt etc/ssl/certs/ca-certificates.crt
           '';
         };
       in
