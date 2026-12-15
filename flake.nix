@@ -52,6 +52,7 @@
               "SSL_CERT_DIR=${pkgs.cacert}/etc/ssl/certs"
               "OPENSSL_CONF=${pkgs.openssl.out}/etc/ssl/openssl.cnf"
               "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1"
+              "HOME=/config"
               "DNS_CONFIG_DIR=/config"
             ];
             WorkingDir = "/config";
@@ -74,6 +75,7 @@
             chmod 1777 tmp
             ln -s ${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt etc/ssl/certs/ca-certificates.crt
             echo "hosts: files dns" > etc/nsswitch.conf
+            echo "root:x:0:0:root:/config:/bin/sh" > etc/passwd
           '';
         };
       in
