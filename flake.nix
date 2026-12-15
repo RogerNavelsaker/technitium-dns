@@ -31,6 +31,7 @@
             pkgs.cacert
             pkgs.coreutils
             pkgs.bash
+            pkgs.openssl
             pkgs.technitium-dns-server
             entrypoint
           ];
@@ -45,8 +46,10 @@
             };
             Entrypoint = [ "${entrypoint}/bin/entrypoint.sh" ];
             Env = [
-              "PATH=${pkgs.lib.makeBinPath [ pkgs.coreutils pkgs.bash pkgs.technitium-dns-server ]}"
+              "PATH=${pkgs.lib.makeBinPath [ pkgs.coreutils pkgs.bash pkgs.openssl pkgs.technitium-dns-server ]}"
               "SSL_CERT_FILE=${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt"
+              "SSL_CERT_DIR=${pkgs.cacert}/etc/ssl/certs"
+              "OPENSSL_CONF=${pkgs.openssl.out}/etc/ssl/openssl.cnf"
               "DNS_CONFIG_DIR=/config"
             ];
             WorkingDir = "/config";
