@@ -1,2 +1,4 @@
 result*
 .direnv/
+.den/.cache
+.den/.gc-root
